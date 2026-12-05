@@ -1,6 +1,10 @@
 package org.firstinspires.ftc.teamcode.lib;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
+import com.acmerobotics.roadrunner.ftc.LazyHardwareMapImu;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -10,21 +14,18 @@ import java.lang.Math;
 
 
 public class ChassisController {
-    public static final String BACK_LEFT_MOTOR = "m1";
-    public static final String BACK_RIGHT_MOTOR = "em1";
-    public static final String FRONT_LEFT_MOTOR = "m0";
-    public static final String FRONT_RIGHT_MOTOR = "em0";
     // How strong the motors are
     private static final double DRIVE_POWER = 1;
     // How much turn interacts with movement inputs if both are pressed. Higher turn weights will take precedent over lateral movement.
     private static final double TURN_WEIGHT = 1;
 
     private final LinearOpMode opMode;
-    private DcMotor backLeftMotor = null;
-    private DcMotor backRightMotor = null;
-    private DcMotor frontLeftMotor = null;
-    private DcMotor frontRightMotor = null;
-
+    private DcMotorEx backLeftMotor = null;
+    private DcMotorEx backRightMotor = null;
+    private DcMotorEx frontLeftMotor = null;
+    private DcMotorEx frontRightMotor = null;
+    private LazyHardwareMapImu imu = null;
+    private GoBildaPinpointDriver odometry = null;
     public double backLeftPower;
     public double backRightPower;
     public double frontLeftPower;
@@ -44,10 +45,13 @@ public class ChassisController {
     }
     public void init() {
         /// Initial setup for the motors. PIDF will be tuned
-        backLeftMotor  = opMode.hardwareMap.get(DcMotorEx.class, BACK_LEFT_MOTOR);
-        backRightMotor = opMode.hardwareMap.get(DcMotorEx.class, BACK_RIGHT_MOTOR);
-        frontLeftMotor  = opMode.hardwareMap.get(DcMotorEx.class, FRONT_LEFT_MOTOR);
-        frontRightMotor = opMode.hardwareMap.get(DcMotorEx.class, FRONT_RIGHT_MOTOR);
+        backLeftMotor  = HardwareUtil.getBackLeftMotor(opMode.hardwareMap);
+        backRightMotor = HardwareUtil.getBackRightMotor(opMode.hardwareMap);
+        frontLeftMotor  = HardwareUtil.getFrontLeftMotor(opMode.hardwareMap);
+        frontRightMotor = HardwareUtil.getFrontRightMotor(opMode.hardwareMap);
+        imu = HardwareUtil.getLazyImu(opMode.hardwareMap);
+        odometry = HardwareUtil.getOdometry(opMode.hardwareMap);
+        HardwareUtil.initOdometry(odometry);
 
         backLeftMotor.setDirection(DcMotor.Direction.FORWARD);
         backRightMotor.setDirection(DcMotor.Direction.FORWARD);
@@ -76,6 +80,10 @@ public class ChassisController {
         frontRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         opMode.telemetry.addData("Status","Init ChassisControlller module");
+    }
+    public GoBildaPinpointDriver getOdometry(){return odometry;}
+    public void updateOdometry(){
+        odometry.update();
     }
     public void run(double moveAngle, double moveMagnitude, double turnPower) {
         if (turnPower == 0 && moveMagnitude == 0){

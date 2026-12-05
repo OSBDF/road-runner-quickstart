@@ -41,6 +41,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.lib.ChassisController;
+import org.firstinspires.ftc.teamcode.lib.HardwareUtil;
 import org.firstinspires.ftc.teamcode.roadrunner.messages.DriveCommandMessage;
 import org.firstinspires.ftc.teamcode.roadrunner.messages.MecanumCommandMessage;
 import org.firstinspires.ftc.teamcode.roadrunner.messages.MecanumLocalizerInputsMessage;
@@ -57,10 +58,7 @@ public final class MecanumDrive {
         // IMU orientation
         // TODO: fill in these values based on
         //   see https://ftc-docs.firstinspires.org/en/latest/programming_resources/imu/imu.html?highlight=imu#physical-hub-mounting
-        public RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection =
-                RevHubOrientationOnRobot.LogoFacingDirection.UP;
-        public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
+
 
         // drive model parameters
         public double inPerTick = 1;
@@ -225,10 +223,10 @@ public final class MecanumDrive {
 
         // TODO: make sure your config has motors with these names (or change them)
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
-        leftFront = hardwareMap.get(DcMotorEx.class, ChassisController.FRONT_LEFT_MOTOR);
-        leftBack = hardwareMap.get(DcMotorEx.class,  ChassisController.BACK_LEFT_MOTOR);
-        rightBack = hardwareMap.get(DcMotorEx.class,  ChassisController.BACK_RIGHT_MOTOR);
-        rightFront = hardwareMap.get(DcMotorEx.class,  ChassisController.FRONT_RIGHT_MOTOR);
+        leftFront = HardwareUtil.getFrontLeftMotor(hardwareMap);
+        leftBack = HardwareUtil.getBackLeftMotor(hardwareMap);
+        rightBack = HardwareUtil.getBackRightMotor(hardwareMap);
+        rightFront = HardwareUtil.getFrontRightMotor(hardwareMap);
 
         leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -240,8 +238,7 @@ public final class MecanumDrive {
 
         // TODO: make sure your config has an IMU with this name (can be BNO or BHI)
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
-        lazyImu = new LazyHardwareMapImu(hardwareMap, "imu", new RevHubOrientationOnRobot(
-                PARAMS.logoFacingDirection, PARAMS.usbFacingDirection));
+        lazyImu = HardwareUtil.getLazyImu(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 

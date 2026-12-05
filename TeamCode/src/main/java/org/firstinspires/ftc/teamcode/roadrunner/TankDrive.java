@@ -48,6 +48,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.lib.ChassisController;
+import org.firstinspires.ftc.teamcode.lib.HardwareUtil;
 import org.firstinspires.ftc.teamcode.roadrunner.messages.DriveCommandMessage;
 import org.firstinspires.ftc.teamcode.roadrunner.messages.PoseMessage;
 import org.firstinspires.ftc.teamcode.roadrunner.messages.TankCommandMessage;
@@ -65,10 +66,6 @@ public final class TankDrive {
         // IMU orientation
         // TODO: fill in these values based on
         //   see https://ftc-docs.firstinspires.org/en/latest/programming_resources/imu/imu.html?highlight=imu#physical-hub-mounting
-        public RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection =
-                RevHubOrientationOnRobot.LogoFacingDirection.UP;
-        public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
 
         // drive model parameters
         public double inPerTick = 0;
@@ -236,8 +233,8 @@ public final class TankDrive {
         // TODO: make sure your config has motors with these names (or change them)
         //   add additional motors on each side if you have them
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
-        leftMotors = Arrays.asList(hardwareMap.get(DcMotorEx.class, ChassisController.BACK_LEFT_MOTOR),hardwareMap.get(DcMotorEx.class, ChassisController.FRONT_LEFT_MOTOR));
-        rightMotors = Arrays.asList(hardwareMap.get(DcMotorEx.class, ChassisController.BACK_RIGHT_MOTOR),hardwareMap.get(DcMotorEx.class, ChassisController.FRONT_RIGHT_MOTOR));
+        leftMotors = Arrays.asList(HardwareUtil.getBackLeftMotor(hardwareMap),HardwareUtil.getFrontLeftMotor(hardwareMap));
+        rightMotors = Arrays.asList(HardwareUtil.getFrontRightMotor(hardwareMap),HardwareUtil.getBackRightMotor(hardwareMap));
 
         for (DcMotorEx m : leftMotors) {
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -251,8 +248,7 @@ public final class TankDrive {
 
         // TODO: make sure your config has an IMU with this name (can be BNO or BHI)
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
-        lazyImu = new LazyHardwareMapImu(hardwareMap, "imu", new RevHubOrientationOnRobot(
-                PARAMS.logoFacingDirection, PARAMS.usbFacingDirection));
+        lazyImu = HardwareUtil.getLazyImu(hardwareMap);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
