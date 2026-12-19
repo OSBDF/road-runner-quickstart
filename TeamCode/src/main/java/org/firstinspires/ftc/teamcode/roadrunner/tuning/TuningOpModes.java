@@ -40,6 +40,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.robotcore.internal.opmode.OpModeMeta;
+import org.firstinspires.ftc.teamcode.lib.HardwareUtil;
 import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive;
 import org.firstinspires.ftc.teamcode.roadrunner.OTOSLocalizer;
 import org.firstinspires.ftc.teamcode.roadrunner.PinpointLocalizer;
@@ -70,8 +71,8 @@ public final class TuningOpModes {
 
     private static PinpointView makePinpointView(PinpointLocalizer pl) {
         return new PinpointView() {
-            GoBildaPinpointDriver.EncoderDirection parDirection = pl.initialParDirection;
-            GoBildaPinpointDriver.EncoderDirection perpDirection = pl.initialPerpDirection;
+            GoBildaPinpointDriver.EncoderDirection parDirection = HardwareUtil.ENCODER_X_DIRECTION;
+            GoBildaPinpointDriver.EncoderDirection perpDirection = HardwareUtil.ENCODER_Y_DIRECTION;
 
             @Override
             public void update() {

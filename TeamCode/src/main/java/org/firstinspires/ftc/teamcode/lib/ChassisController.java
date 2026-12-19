@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode.lib;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive;
+import org.firstinspires.ftc.teamcode.roadrunner.PinpointLocalizer;
 
+import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.ftc.LazyHardwareMapImu;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
@@ -25,8 +28,7 @@ public class ChassisController {
     private DcMotorEx backRightMotor = null;
     private DcMotorEx frontLeftMotor = null;
     private DcMotorEx frontRightMotor = null;
-    private IMU imu = null;
-    private GoBildaPinpointDriver odometry = null;
+    private PinpointLocalizer localizer = null;
     public double backLeftPower;
     public double backRightPower;
     public double frontLeftPower;
@@ -39,6 +41,7 @@ public class ChassisController {
 
     public boolean useVelocity  = false;
     public double maxVelocity = 500;
+    private final Pose2d pose = new Pose2d(0,0,0);
 
     public static PIDFCoefficients coefficient = new PIDFCoefficients(0,0,0,0);
     public ChassisController(LinearOpMode opMode) {
@@ -50,17 +53,14 @@ public class ChassisController {
         backRightMotor = HardwareUtil.getBackRightMotor(opMode.hardwareMap);
         frontLeftMotor  = HardwareUtil.getFrontLeftMotor(opMode.hardwareMap);
         frontRightMotor = HardwareUtil.getFrontRightMotor(opMode.hardwareMap);
-        imu = HardwareUtil.getLazyImu(opMode.hardwareMap).get();
-        odometry = HardwareUtil.getOdometry(opMode.hardwareMap);
+        localizer = new PinpointLocalizer(opMode.hardwareMap, MecanumDrive.PARAMS.inPerTick, pose);
 
-        HardwareUtil.initOdometry(odometry);
         HardwareUtil.initMotors(frontLeftMotor,frontRightMotor,backLeftMotor,backRightMotor);
-
         opMode.telemetry.addData("Status","Init ChassisControlller module");
     }
-    public GoBildaPinpointDriver getOdometry(){return odometry;}
-    public void updateOdometry(){
-        odometry.update();
+    public PinpointLocalizer getLocalizer(){return localizer;}
+    public void updateDriver(){
+        localizer.update();
     }
     public void run(double moveAngle, double moveMagnitude, double turnPower) {
         if (turnPower == 0 && moveMagnitude == 0){

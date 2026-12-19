@@ -98,7 +98,6 @@ public class Tank extends LinearOpMode {
                 chassisController.run(driveAngle, driveMagnitude, 0);
             }
 
-            chassisController.updateOdometry();
 
             telemetry.addData("Left drive", left_drive);
             telemetry.addData("Left strafe", left_strafe);
@@ -107,11 +106,10 @@ public class Tank extends LinearOpMode {
             telemetry.addData("Left mag", left_mag);
             telemetry.addData("Right mag", right_mag);
 
-            Pose2D pos = chassisController.getOdometry().getPosition();
-            String data = String.format(Locale.US, "{X: %.3f, Y: %.3f, H: %.3f}", pos.getX(DistanceUnit.MM), pos.getY(DistanceUnit.MM), pos.getHeading(AngleUnit.DEGREES));
-            telemetry.addData("Position", data);
-            String velocity = String.format(Locale.US,"{XVel: %.3f, YVel: %.3f, HVel: %.3f}", chassisController.getOdometry().getVelX(DistanceUnit.MM), chassisController.getOdometry().getVelY(DistanceUnit.MM), chassisController.getOdometry().getHeadingVelocity(UnnormalizedAngleUnit.DEGREES));
-            telemetry.addData("Velocity", velocity);
+            //String data = String.format(Locale.US, "{X: %.3f, Y: %.3f, H: %.3f}", pos.getX(DistanceUnit.MM), pos.getY(DistanceUnit.MM), pos.getHeading(AngleUnit.DEGREES));
+            //telemetry.addData("Position", data);
+            //String velocity = String.format(Locale.US,"{XVel: %.3f, YVel: %.3f, HVel: %.3f}", chassisController.getOdometry().getVelX(DistanceUnit.MM), chassisController.getOdometry().getVelY(DistanceUnit.MM), chassisController.getOdometry().getHeadingVelocity(UnnormalizedAngleUnit.DEGREES));
+            //telemetry.addData("Velocity", velocity);
 
             if (gamepad1.x) {
                 break; //Killswitch

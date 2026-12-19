@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.lib;
 
 import com.acmerobotics.roadrunner.ftc.LazyHardwareMapImu;
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -16,13 +15,15 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 
 public class HardwareUtil {
+    public static GoBildaPinpointDriver.EncoderDirection ENCODER_X_DIRECTION = GoBildaPinpointDriver.EncoderDirection.FORWARD;
+    public static GoBildaPinpointDriver.EncoderDirection ENCODER_Y_DIRECTION = GoBildaPinpointDriver.EncoderDirection.FORWARD;
     public static final RevHubOrientationOnRobot ROBOT_ORIENTATION = new RevHubOrientationOnRobot(new Orientation(AxesReference.INTRINSIC, AxesOrder.ZXY, AngleUnit.DEGREES,-90f,30f,0f,0));
     public static final String IMU = "imu";
     public static final String ODOMETRY = "odometry";
-    public static final String BACK_LEFT_MOTOR = "m1";
-    public static final String BACK_RIGHT_MOTOR = "em1";
-    public static final String FRONT_LEFT_MOTOR = "m0";
-    public static final String FRONT_RIGHT_MOTOR = "em0";
+    public static final String BACK_LEFT_MOTOR = "m2";
+    public static final String BACK_RIGHT_MOTOR = "m0";
+    public static final String FRONT_LEFT_MOTOR = "m3";
+    public static final String FRONT_RIGHT_MOTOR = "m1";
     public static final double ODOMETRY_OFFSET_X = 11.5;
     public static final double ODOMETRY_OFFSET_Y = 23;
     public static DcMotorEx getBackLeftMotor(HardwareMap map){
@@ -46,7 +47,7 @@ public class HardwareUtil {
     public static void initOdometry(GoBildaPinpointDriver driver){
         driver.setOffsets(ODOMETRY_OFFSET_X,ODOMETRY_OFFSET_Y, DistanceUnit.MM);
         driver.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        driver.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        driver.setEncoderDirections(ENCODER_X_DIRECTION, ENCODER_Y_DIRECTION);
         driver.resetPosAndIMU();
     }
     public static void initMotors(DcMotorEx frontLeft,DcMotorEx frontRight, DcMotorEx backLeft, DcMotorEx backRight){
@@ -63,6 +64,6 @@ public class HardwareUtil {
         frontLeft.setDirection(DcMotorSimple.Direction.FORWARD);
         frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
         backLeft.setDirection(DcMotorSimple.Direction.FORWARD);
-        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 }
