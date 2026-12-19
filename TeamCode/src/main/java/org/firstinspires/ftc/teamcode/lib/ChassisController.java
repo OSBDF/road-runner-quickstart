@@ -5,6 +5,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import com.acmerobotics.roadrunner.ftc.LazyHardwareMapImu;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -24,7 +25,7 @@ public class ChassisController {
     private DcMotorEx backRightMotor = null;
     private DcMotorEx frontLeftMotor = null;
     private DcMotorEx frontRightMotor = null;
-    private LazyHardwareMapImu imu = null;
+    private IMU imu = null;
     private GoBildaPinpointDriver odometry = null;
     public double backLeftPower;
     public double backRightPower;
@@ -49,35 +50,11 @@ public class ChassisController {
         backRightMotor = HardwareUtil.getBackRightMotor(opMode.hardwareMap);
         frontLeftMotor  = HardwareUtil.getFrontLeftMotor(opMode.hardwareMap);
         frontRightMotor = HardwareUtil.getFrontRightMotor(opMode.hardwareMap);
-        imu = HardwareUtil.getLazyImu(opMode.hardwareMap);
+        imu = HardwareUtil.getLazyImu(opMode.hardwareMap).get();
         odometry = HardwareUtil.getOdometry(opMode.hardwareMap);
+
         HardwareUtil.initOdometry(odometry);
-
-        backLeftMotor.setDirection(DcMotor.Direction.FORWARD);
-        backRightMotor.setDirection(DcMotor.Direction.FORWARD);
-        frontLeftMotor.setDirection(DcMotor.Direction.FORWARD);
-        frontRightMotor.setDirection(DcMotor.Direction.FORWARD);
-        //RUN_WITHOUT_ENCODER
-        //RUN_USING_ENCODER
-        backLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        backRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        ((DcMotorEx) backLeftMotor).setMotorEnable();
-        ((DcMotorEx) backRightMotor).setMotorEnable();
-        ((DcMotorEx) frontLeftMotor).setMotorEnable();
-        ((DcMotorEx) frontRightMotor).setMotorEnable();
-
-        //((DcMotorEx) backLeftMotor).setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficient);
-        //((DcMotorEx) backRightMotor).setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficient);
-        //((DcMotorEx) frontLeftMotor).setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficient);
-        //((DcMotorEx) frontRightMotor).setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficient);
-
-        backLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        backRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        frontLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        frontRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        HardwareUtil.initMotors(frontLeftMotor,frontRightMotor,backLeftMotor,backRightMotor);
 
         opMode.telemetry.addData("Status","Init ChassisControlller module");
     }
